@@ -1,0 +1,752 @@
+:root {
+            --primary-dark: #0a2463;
+            --primary: #3e5c9a;
+            --primary-light: #7ea3cc;
+            --accent: #d72638;
+            --light: #f8f9ff;
+            --dark: #0a1931;
+            --gray: #7e8aa3;
+            --border-radius: 8px;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            --shadow-heavy: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8eff5 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        ::-webkit-scrollbar{
+            display: none;
+        }
+        .resume-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        /* 纸张效果 */
+        .resume-paper {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-heavy);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            background-image: 
+                linear-gradient(90deg, transparent 99%, rgba(0, 0, 0, 0.02) 1%),
+                linear-gradient(rgba(0, 0, 0, 0.02) 1%, transparent 1%);
+            background-size: 30px 30px;
+        }
+        
+        /* 顶部装饰 */
+        .header-decoration {
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent) 100%);
+        }
+        
+        /* 顶部logo区域 */
+        .header-logo-container {
+            padding: 40px 50px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            border-style: none;
+        }
+        
+        .company-logo-wrapper {
+            width: 200px;            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        
+
+        
+        /* 图片容器通用样式 */
+        .img-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            border-style: none;
+        }
+        
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+        
+        .img-placeholder {
+            text-align: center;
+            font-size: 14px;
+            padding: 20px;
+        }
+        
+        .img-placeholder i {
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: block;
+            color: var(--primary-light);
+            border-style: none;
+        }
+        
+        /* 标题区域 */
+        .main-title {
+            text-align: right;
+        }
+        
+        .main-title h1 {
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, var(--primary-dark), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .main-title .subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* 个人信息区域 */
+        .personal-info-section {
+            padding: 40px 50px 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .applicant-name {
+            font-size: 2.4rem;
+            color: var(--dark);
+            font-weight: 800;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        .applicant-name::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            border-radius: 3px;
+        }
+        
+        .position-badge {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 15px rgba(62, 92, 154, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        /* 个人信息网格和员工照片容器 */
+        .personal-info-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            min-width: 110px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+        }
+        
+        .info-value {
+            color: #444;
+            font-size: 1.05rem;
+        }
+        
+        /* 员工照片容器 */
+        .employee-photo-container {
+            width: 100%;
+            height: 280px;
+            border: none;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        
+        .employee-photo-container:hover {
+            background: linear-gradient(45deg, #f1f5ff, #e8eeff);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(62, 92, 154, 0.15);
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        .photo-placeholder i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--primary-light);
+        }
+        
+        /* 核心能力区域 */
+        .core-competencies {
+            margin-top: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(10, 36, 99, 0.1);
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 70px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .competency-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .competency-item {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .competency-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+        
+        .competency-item:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .competency-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .competency-title {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .competency-title i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        /* 工作经历 */
+        .work-experience-section {
+            padding: 40px 50px;
+            background-color: rgba(248, 249, 255, 0.5);
+        }
+        
+        .timeline-container {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-light), var(--accent));
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 25px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 8px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: white;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 0 3px rgba(62, 92, 154, 0.2);
+            z-index: 1;
+        }
+        
+        .timeline-period {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-position {
+            font-weight: 800;
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        /* 期望收入 */
+        .expectations-section {
+            padding: 40px 50px;
+        }
+        
+        .expectations-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .salary-box {
+            background: linear-gradient(135deg, #f8f9ff, #eef2ff);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent);
+        }
+        
+        .salary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #d0d7e8;
+        }
+        
+        .salary-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .salary-amount {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            text-shadow: 0 2px 4px rgba(215, 38, 56, 0.1);
+        }
+        
+        /* 声明和签字区域 */
+        .declaration-section {
+            padding: 40px 50px;
+            background-color: rgba(248, 249, 255, 0.7);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .declaration-text {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--accent);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .signature-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .signature-box {
+            width: 48%;
+            text-align: center;
+        }
+        
+        .signature-container {
+            width: 100%;
+            height: 180px;
+            border: 1px solid #d1d9e6;
+            border-radius: var(--border-radius);
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .signature-container:hover {
+            border-color: var(--primary);
+            background-color: #f5f7ff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(62, 92, 154, 0.1);
+        }
+        
+        .signature-placeholder {
+            color: var(--gray);
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .signature-placeholder i {
+            font-size: 42px;
+            margin-bottom: 15px;
+            display: block;
+            color: var(--primary-light);
+        }
+        
+        .signature-label {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .signature-date {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1100px) {
+            .expectations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .salary-box {
+                max-width: 400px;
+            }
+            
+            .personal-info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .employee-photo-container {
+                height: 220px;
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .header-logo-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 25px;
+            }
+            
+            .main-title {
+                text-align: left;
+            }
+            
+            .info-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .position-badge {
+                align-self: flex-start;
+            }
+            
+            .competency-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .signature-area {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+            
+            .signature-box {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .header-logo-container,
+            .personal-info-section,
+            .work-experience-section,
+            .expectations-section,
+            .declaration-section {
+                padding: 30px;
+            }
+            
+            .main-title h1 {
+                font-size: 2.2rem;
+            }
+            
+            .applicant-name {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-logo-container,
+            .personal-info-section,
+            .work-experience-section,
+            .expectations-section,
+            .declaration-section {
+                padding: 25px 20px;
+            }
+            
+            .main-title h1 {
+                font-size: 1.8rem;
+            }
+            
+            .applicant-name {
+                font-size: 1.7rem;
+            }
+            
+            .position-badge {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .salary-amount {
+                font-size: 1.3rem;
+            }
+            
+            .signature-container {
+                height: 150px;
+            }
+            
+            .employee-photo-container {
+                height: 200px;
+            }
+        }
+        
+        /* 打印优化 */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .resume-paper {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                background-image: none;
+            }
+            
+            .signature-container, .company-logo-wrapper, .employee-photo-container {
+               border: none;
+               background-color: transparent;
+            }
+        }
+        
+        /* 控制面板 */
+        .controls-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            z-index: 1000;
+            width: 280px;
+            max-height: 80vh;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .controls-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .controls-header h3 {
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+        }
+        
+        .close-controls {
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        .control-group h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .control-group h4 i {
+            margin-right: 8px;
+        }
+        
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .control-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .control-input {
+            width: 80px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .toggle-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            display: none;
+        }
+        
+        .toggle-controls:hover {
+            transform: rotate(30deg);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .toggle-controls i {
+            font-size: 1.3rem;
+        }
+        
+        .controls-visible .toggle-controls {
+            display: none;
+        }

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>求职申请表 - 郑开华</title>
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
+    <link rel="stylesheet" href="简历.css">
+    <script src="简历.js"></script>
+</head>
+<body>
+    <div class="toggle-controls" id="toggleControls">
+        <i class="fas fa-sliders-h"></i>
+    </div>
+    
+    <div class="controls-panel" id="controlsPanel">
+        <div class="controls-header">
+            <h3>图片尺寸控制</h3>
+            <button class="close-controls" id="closeControls">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="control-group">
+            <h4><i class="fas fa-building"></i> 公司Logo</h4>
+            <div class="control-row">
+                <span class="control-label">宽度(px):</span>
+                <input type="number" id="logoWidth" class="control-input" value="200" min="100" max="400">
+            </div>
+            <div class="control-row">
+                <span class="control-label">高度(px):</span>
+                <input type="number" id="logoHeight" class="control-input" value="90" min="50" max="200">
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <h4><img</h4>
+            <div class="control-row">
+                <span class="control-label">宽度(%):</span>
+                <input type="number" id="photoWidth" class="control-input" value="100" min="50" max="150">
+            </div>
+            <div class="control-row">
+                <span class="control-label">高度(%):</span>
+                <input type="number" id="photoHeight" class="control-input" value="100" min="50" max="150">
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <h4><i class="fas fa-signature"></i> 员工签字</h4>
+            <div class="control-row">
+                <span class="control-label">宽度(%):</span>
+                <input type="number" id="signatureWidth" class="control-input" value="100" min="50" max="150">
+            </div>
+            <div class="control-row">
+                <span class="control-label">高度(%):</span>
+                <input type="number" id="signatureHeight" class="control-input" value="100" min="50" max="150">
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <h4><i class="fas fa-image"></i> 图片效果</h4>
+            <div class="control-row">
+                <span class="control-label">悬停缩放:</span>
+                <select id="hoverEffect" class="control-input">
+                    <option value="1.03">轻微</option>
+                    <option value="1.05">中等</option>
+                    <option value="1.1">明显</option>
+                    <option value="1">无</option>
+                </select>
+            </div>
+            <div class="control-row">
+                <span class="control-label">边框颜色:</span>
+                <input type="color" id="borderColor" class="control-input" value="#d1d9e6" style="width: 80px; padding: 2px;">
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <button id="resetControls" style="width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;">
+                重置为默认值
+            </button>
+        </div>
+    </div>
+    
+    <div class="resume-wrapper">
+        <div class="resume-paper">
+            <div class="header-decoration"></div>
+            
+            <!-- 顶部公司Logo区域 -->
+            <div class="header-logo-container">
+                <div class="company-logo-wrapper" id="companyLogoContainer">
+                    <div class="img-container" id="logoImgContainer"> 
+                        <!-- 这里可以放置公司Logo图片 -->
+                        <div class="img-placeholder">
+                            
+                            
+                            <div style="font-size: 12px; margin-top: 5px;"><img src="logo.png" style="width: 100%;" height="100%" object-fit="contain"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="main-title">
+                    <h1>求职申请表</h1>
+                    <div class="subtitle">专员级以上职位专用</div>
+                    <div class="subtitle" style="margin-top: 5px; color: var(--accent);">填表日期：2025年04月14日</div>
+                </div>
+            </div>
+            
+            <!-- 个人基本信息 -->
+            <div class="personal-info-section">
+                <div class="info-header">
+                    <div>
+                        <div class="applicant-name">郑开华</div>
+                        <div style="margin-top: 10px; color: var(--gray); font-size: 1.1rem;">应聘岗位：<strong style="color: var(--primary-dark);">客服主管</strong></div>
+                    </div>
+                    <div class="position-badge">客服主管</div>
+                </div>
+                
+                <div class="personal-info-grid">
+                    <div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">性别：</div>
+                                <div class="info-value">男</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">出生年月：</div>
+                                <div class="info-value">1980年2月7日</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">民族：</div>
+                                <div class="info-value">汉</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">婚姻状况：</div>
+                                <div class="info-value">已婚（已育二子）</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">联系电话：</div>
+                                <div class="info-value">13778326039</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">电子邮箱：</div>
+                                <div class="info-value">66702702@163.com</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">现住址：</div>
+                                <div class="info-value">达州市通川区</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 个人核心特点 -->
+                        <div class="core-competencies">
+                            <h2 class="section-title"><i class="fas fa-star"></i>个人核心特点与素质综述</h2>
+                            
+                            <p style="margin-bottom: 25px; color: #555; line-height: 1.8;">
+                                本人拥有超过十五年中高层管理实战经验，其中包括5年物业项目全盘负责经历，具备全面的团队运营与现场管理能力。为人正直诚信，无任何不良从业记录，职业操守严谨。
+                            </p>
+                            
+                            <div class="competency-list">
+                                <div class="competency-item">
+                                    <div class="competency-title"><i class="fas fa-bullseye"></i>高度的责任心与卓越的执行力</div>
+                                    <p>对职责范围内事务主动担当，确保目标落地，结果导向明确。</p>
+                                </div>
+                                
+                                <div class="competency-item">
+                                    <div class="competency-title"><i class="fas fa-fire-extinguisher"></i>出色的应急处理与复杂问题解决能力</div>
+                                    <p>在多年项目管理中，积累了处理各类突发事件与疑难问题的丰富经验，能快速研判、果断决策、有效控制事态。</p>
+                                </div>
+                                
+                                <div class="competency-item">
+                                    <div class="competency-title"><i class="fas fa-cogs"></i>全面的综合运营能力</div>
+                                    <p>熟悉项目前中后端各环节，擅长统筹协调，确保整体运作顺畅高效。</p>
+                                </div>
+                                
+                                <div class="competency-item">
+                                    <div class="competency-title"><i class="fas fa-users"></i>卓越的团队建设与领导力</div>
+                                    <p>注重团队凝聚力与效能提升，善于激发成员潜力，营造积极协作、权责清晰的工作氛围。</p>
+                                </div>
+                                
+                                <div class="competency-item">
+                                    <div class="competency-title"><i class="fas fa-handshake"></i>高效的对外协调与沟通能力</div>
+                                    <p>与政府相关职能部门保持良好工作关系，能顺畅对接并高效落实各项政策要求与工作任务，具备良好的公共事务处理能力。</p>
+                                </div>
+                            </div>
+                            
+                            <p style="margin-top: 25px; color: #666; font-style: italic; padding-left: 10px; border-left: 3px solid #e0e0e0;">
+                                工作风格扎实务实，不尚空谈，注重流程优化与实效提升，致力于通过系统性管理和持续改进，为团队与公司创造稳定价值。
+                            </p>
+                             <div class="competency-item">
+                                    <div class="competency-title"><i class="fas fa-cogs"></i>全面的综合运营能力</div>
+                                    <p>熟悉项目前中后端各环节，擅长统筹协调，确保整体运作顺畅高效。</p>
+                                </div>
+                            <div style="margin-top: 25px;">
+                                <div class="section-title" style="font-size: 1.2rem; margin-bottom: 15px;"><i class="fas fa-language"></i>语言与技能</div>
+                                <p style="color: #555;">普通话流利，具备基础英语交流能力；熟练使用Word、Excel等办公软件。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 员工照片容器 -->
+                    <div class="employee-photo-container" id="employeePhotoContainer">
+                        <div class="img-container" id="photoImgContainer">
+                            <div class="photo-placeholder">
+                                <div style="font-size: 12px; margin-top: 5px;"><img src="人像.jpg" alt="" style="width: 100%; height: 130%; border-radius: inherit;" object-fit="cover"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 工作背景 -->
+            <div class="work-experience-section">
+                <h2 class="section-title"><i class="fas fa-briefcase"></i>二、工作背景（摘要）</h2>
+                
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-period">2018年5月 - 2023年6月</div>
+                        <div class="timeline-position">担任某物业公司 项目负责人</div>
+                        <p class="timeline-description">全面负责项目管理、团队建设、客户服务、安全管控及对外协调工作。</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-period">2023年7月 - 2025年2月</div>
+                        <div class="timeline-position">担任某物业公司 物业副经理</div>
+                        <p class="timeline-description">协助经理进行片区管理，重点分管客服、安保及应急事务处理。</p>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 20px; color: var(--gray); font-size: 0.95rem; font-style: italic;">
+                    注：为保护前雇主信息，公司具体名称已隐去，可于面试或背调时提供。
+                </p>
+            </div>
+            
+            <!-- 工作展望及期望收入 -->
+            <div class="expectations-section">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i>三、工作展望及期望收入</h2>
+                
+                <div class="expectations-grid">
+                    <div>
+                        <p style="font-weight: 700; color: var(--primary-dark); margin-bottom: 15px;">工作展望：</p>
+                        <p style="color: #555; margin-bottom: 25px; line-height: 1.8;">
+                            若能加入贵公司，我将首先致力于深入理解公司的文化与运营模式，快速融入团队。基于过往经验，我将重点关注客服体系的标准化建设、团队专业能力提升以及客户满意度的持续优化，通过扎实的管理动作与持续的流程改进，切实支持公司整体经营目标的达成。
+                        </p>
+                        
+                        <div style="margin-top: 30px;">
+                            <p style="font-weight: 700; color: var(--primary-dark); margin-bottom: 15px;">其他信息：</p>
+                            <div class="info-grid" style="grid-template-columns: repeat(2, 1fr);">
+                                <div class="info-item">
+                                    <div class="info-label">到岗时间：</div>
+                                    <div class="info-value">随时</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">工作灵活性：</div>
+                                    <div class="info-value">可接受加班、外派等安排</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="salary-box">
+                        <p style="font-weight: 800; color: var(--primary-dark); margin-bottom: 25px; text-align: center; font-size: 1.3rem;">期望收入</p>
+                        
+                        <div class="salary-item">
+                            <span>最低月薪（税前）：</span>
+                            <span class="salary-amount">6000元</span>
+                        </div>
+                        
+                        <div class="salary-item">
+                            <span>最低年薪（税前）：</span>
+                            <span class="salary-amount">100000元</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 声明和签字区域 -->
+            <div class="declaration-section">
+                <h2 class="section-title"><i class="fas fa-file-signature"></i>四、郑重声明</h2>
+                
+                <div class="declaration-text">
+                    <p style="color: #555; margin-bottom: 15px; font-size: 1.1rem;">
+                        本人承诺以上所填写信息及提供资料均真实无误，并接受公司核查。
+                    </p>
+                    <p style="color: #555; font-size: 1.1rem;">
+                        如有不实，愿承担由此产生的一切责任。
+                    </p>
+                </div>
+                
+                <div class="signature-area">
+                    <!-- 员工签字位置 -->
+                    <div class="signature-box">
+                        <div class="signature-container" id="signatureContainer">
+                            <div class="img-container" id="signatureImgContainer">
+                                <div class="signature-placeholder">
+                                    <div style="font-size: 12px; margin-top: 5px;"><img src="签名.png" alt="" style="width: 100%; height: 130%; border-radius: inherit;" object-fit="cover"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="signature-label">申请人签名：郑开华</div>
+                        <div class="signature-date">日期：2025年4月14日</div>
+                    </div>
+                    
+                    <!-- 备用签字位置（可用于其他签名） -->
+                    <div class="signature-box">
+                        <div class="signature-container" id="additionalSignatureContainer">
+                            <div class="img-container" id="additionalSignatureImgContainer">
+                                <div class="signature-placeholder">
+                                    <i class="fas fa-pen-fancy"></i>
+                                    <div>其他签名</div>
+                                    <div style="font-size: 12px; margin-top: 5px;">(可选：部门主管签字等)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="signature-label">其他签名（可选）</div>
+                        <div class="signature-date">日期：____年__月__日</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
