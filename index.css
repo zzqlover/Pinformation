@@ -113,6 +113,7 @@
         /* 标题区域 */
         .main-title {
             text-align: right;
+            position: absolute; margin-left: -10px;
         }
         
         .main-title h1 {
@@ -750,3 +751,4 @@
         .controls-visible .toggle-controls {
             display: none;
         }
+
